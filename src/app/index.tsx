@@ -1,18 +1,8 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useRouter } from "expo-router";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function MainScreen() {
-  const user = {
-    id: "Guest User",
-    imageUrl: "https://i.pravatar.cc/150?img=12",
-  };
-
-  const handleProfile = () => {
-    console.log("Manage Profile");
-  };
-
-  const handleSignOut = () => {
-    console.log("Sign Out");
-  };
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
@@ -20,24 +10,11 @@ export default function MainScreen() {
         <Text style={styles.title}>Welcome</Text>
       </View>
 
-      <View style={styles.profileCard}>
-        <Image source={{ uri: user.imageUrl }} style={styles.avatar} />
-
-        <View>
-          <Text style={styles.name}>Hello {user.id}</Text>
-          <Text style={styles.email}>guest@example.com</Text>
-        </View>
-      </View>
-
-      <TouchableOpacity style={styles.linkButton} onPress={handleProfile}>
-        <Text style={styles.linkButtonText}>Manage Profile</Text>
-      </TouchableOpacity>
-
       <TouchableOpacity
         style={[styles.linkButton, { backgroundColor: "#666" }]}
-        onPress={handleSignOut}
+        onPress={() => router.push("/sign-up")}
       >
-        <Text style={styles.linkButtonText}>Sign Out</Text>
+        <Text style={styles.linkButtonText}>Sign Up</Text>
       </TouchableOpacity>
     </View>
   );
